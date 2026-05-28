@@ -10,13 +10,14 @@ This plugin provides two layers of caching:
 
 Like the opencode-context-cache plugin, this generates a stable session key from `user@host:cwd` and injects it as session headers. The provider caches the prompt prefix and reuses it across requests.
 
-This is how you get high cache hit rates (75%+ with Ocenza, 99% with OpenRouter/xAI).
+This is how you get high cache hit rates (75%+ with most providers, 99% with OpenRouter/xAI).
 
 | Provider | Headers Injected |
 |----------|------------------|
 | OpenRouter | `X-OpenRouter-Cache: true` |
 | xAI / Grok | `x-grok-conv-id: <session_key>` |
-| Ocenza | `x-session-id`, `conversation_id`, `session_id` |
+| OpenAI | `x-session-id: <session_key>` |
+| Anthropic (via relay) | `x-session-id: <session_key>` |
 | Generic | `x-session-id`, `conversation_id`, `session_id` |
 
 ### 2. Local SQLite Response Caching
@@ -102,10 +103,10 @@ All configuration is via environment variables:
 Make a request and check the response for `cached_tokens`:
 
 ```bash
-curl -s https://ocenza.com/v1/chat/completions \
-  -H "Authorization: Bearer $OCENZA_API_KEY" \
+curl -s https://api.openai.com/v1/chat/completions \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"model": "mimo-v2.5-pro", "messages": [{"role": "user", "content": "Hello"}], "max_tokens": 10}' \
+  -d '{"model": "gpt-4o-mini", "messages": [{"role": "user", "content": "Hello"}], "max_tokens": 10}' \
   | python -m json.tool | grep cached_tokens
 ```
 
