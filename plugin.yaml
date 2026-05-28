@@ -1,0 +1,14 @@
+name: hermes-context-cache
+version: 1.0.0
+description: SHA256-based prompt caching for non-Anthropic models with local SQLite storage.
+author: Deign
+kind: standalone
+manifest_version: 1
+provides_tools: []
+provides_hooks:
+  - pre_llm_call
+  - post_llm_call
+  - pre_api_request
+  - post_api_request
+  - on_session_start
+  - on_session_end
